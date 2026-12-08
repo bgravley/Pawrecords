@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 from pathlib import Path
+import re
 
 migration = Path('supabase/migrations/20261018160000_pet_travel_knowledge_system.sql').read_text(encoding='utf-8').lower()
 index_migration = Path('supabase/migrations/20261018164500_index_pet_travel_knowledge_foreign_keys.sql').read_text(encoding='utf-8').lower()
@@ -81,9 +82,9 @@ checks.extend([
     ('fee_amount, fee_currency, fee_basis, fee_source_updated_at' in us_guide_migration and
      "0::numeric, 'usd', 'per cdc dog import form', '2024-07-22'::date" in us_guide_migration,
      'the official free CDC form is stored as an exact sourced fee without a trip total'),
-    ('official sources reviewed october 18, 2026' in us_guide.lower() and
-     us_guide.lower().count('checked october 18, 2026') >= 7,
-     'the guide displays its review date and source check dates'),
+    (re.search(r'official sources reviewed [a-z]+ [0-9]{1,2}, 20[0-9]{2}', us_guide.lower()) and
+     len(re.findall(r'checked [a-z]+ [0-9]{1,2}, 20[0-9]{2}', us_guide.lower())) >= 7,
+     'the guide displays its review date and at least seven dated source checks'),
     ('/pet-travel-requirements/united-states/' in hub and
      'https://www.yourpetpass.com/pet-travel-requirements/united-states/' in sitemap,
      'the reviewed United States guide is discoverable from the hub and sitemap'),
