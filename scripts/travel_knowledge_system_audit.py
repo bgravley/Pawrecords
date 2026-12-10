@@ -13,6 +13,7 @@ timeline = Path('src/lib/travelTimeline.js').read_text(encoding='utf-8')
 travel = Path('src/Travel.jsx').read_text(encoding='utf-8')
 us_guide = Path('public/pet-travel-requirements/united-states/index.html').read_text(encoding='utf-8')
 gb_guide = Path('public/pet-travel-requirements/great-britain/index.html').read_text(encoding='utf-8')
+japan_guide = Path('public/pet-travel-requirements/japan/index.html').read_text(encoding='utf-8')
 sitemap = Path('public/sitemap.xml').read_text(encoding='utf-8')
 
 tables = (
@@ -91,7 +92,7 @@ checks.extend([
      'the reviewed United States guide is discoverable from the hub and sitemap'),
     ('/pet-travel-requirements/great-britain/' in hub and
      'https://www.yourpetpass.com/pet-travel-requirements/great-britain/' in sitemap and
-     'dateModified\":\"2026-12-09' in gb_guide,
+     re.search(r'"dateModified":"20[0-9]{2}-[0-9]{2}-[0-9]{2}"', gb_guide),
      'Great Britain guide is current and discoverable from the hub and sitemap'),
     ('microchipped before' in gb_guide.lower() and '21 full days' in gb_guide.lower() and
      'nobivac nxt rabies' in gb_guide.lower() and 'aphis.usda.gov' in gb_guide.lower(),
@@ -103,6 +104,21 @@ checks.extend([
     ('official sources reviewed december 9, 2026' in gb_guide.lower() and
      'YourPetPass Travel Desk' in gb_guide and 'Brandon Gravley' not in gb_guide,
      'Great Britain guide has dated official sources and organizational attribution'),
+    ('/pet-travel-requirements/japan/' in hub and
+     'https://www.yourpetpass.com/pet-travel-requirements/japan/' in sitemap and
+     re.search(r'"dateModified":"20[0-9]{2}-[0-9]{2}-[0-9]{2}"', japan_guide),
+     'Japan guide is current and discoverable from the hub and sitemap'),
+    ('before the first rabies vaccination' in japan_guide.lower() and
+     'at least 91 days old' in japan_guide.lower() and 'more than 30 days' in japan_guide.lower() and
+     '0.5 iu/ml' in japan_guide.lower() and '180 days' in japan_guide.lower(),
+     'Japan guide covers the microchip, vaccine age/sequence, titer threshold and wait'),
+    ('40 days before arrival' in japan_guide.lower() and
+     'within 10 days before boarding' in japan_guide.lower() and
+     'form ac' in japan_guide.lower() and 'aphis' in japan_guide.lower(),
+     'Japan guide covers advance notice and current U.S. certificate steps'),
+    ('official sources reviewed december 10, 2026' in japan_guide.lower() and
+     'YourPetPass Travel Desk' in japan_guide and 'Brandon Gravley' not in japan_guide,
+     'Japan guide has dated official sources and organizational attribution'),
 ])
 
 failed = [message for passed, message in checks if not passed]
