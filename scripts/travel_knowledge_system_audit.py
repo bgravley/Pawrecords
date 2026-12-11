@@ -14,6 +14,8 @@ travel = Path('src/Travel.jsx').read_text(encoding='utf-8')
 us_guide = Path('public/pet-travel-requirements/united-states/index.html').read_text(encoding='utf-8')
 gb_guide = Path('public/pet-travel-requirements/great-britain/index.html').read_text(encoding='utf-8')
 japan_guide = Path('public/pet-travel-requirements/japan/index.html').read_text(encoding='utf-8')
+mexico_guide = Path('public/pet-travel-requirements/mexico/index.html').read_text(encoding='utf-8')
+screwworm_guide = Path('public/us-mexico-screwworm-dog-travel.html').read_text(encoding='utf-8')
 sitemap = Path('public/sitemap.xml').read_text(encoding='utf-8')
 
 tables = (
@@ -119,6 +121,25 @@ checks.extend([
     ('official sources reviewed december 10, 2026' in japan_guide.lower() and
      'YourPetPass Travel Desk' in japan_guide and 'Brandon Gravley' not in japan_guide,
      'Japan guide has dated official sources and organizational attribution'),
+    ('/pet-travel-requirements/mexico/' in hub and
+     'https://www.yourpetpass.com/pet-travel-requirements/mexico/' in sitemap and
+     '<lastmod>2026-12-11</lastmod>' in sitemap[sitemap.find('https://www.yourpetpass.com/pet-travel-requirements/mexico/'):sitemap.find('https://www.yourpetpass.com/pet-travel-requirements/mexico/')+125],
+     'Mexico guide is discoverable from the hub and sitemap with a current lastmod'),
+    ('within 5 days before travel' in mexico_guide.lower() and
+     'does not need aphis endorsement' in mexico_guide.lower() and
+     'a pet cat' in mexico_guide.lower() and 'czi' in mexico_guide.lower() and 'oisa' in mexico_guide.lower(),
+     'Mexico guide distinguishes current dog and cat entry documents and arrival inspection'),
+    ('official sources reviewed december 11, 2026' in mexico_guide.lower() and
+     'YourPetPass Travel Desk' in mexico_guide and 'Brandon Gravley' not in mexico_guide,
+     'Mexico guide carries a source date and organizational attribution'),
+    ('dateModified":"2026-12-11' in mexico_guide and
+     'within 5 days before travel' in screwworm_guide.lower() and
+     'does not need aphis endorsement' in screwworm_guide.lower() and
+     'Brandon Gravley' not in screwworm_guide,
+     'narrow screwworm checklist reflects current USDA timing and issuer details'),
+    ('/pet-travel-requirements/mexico/' in screwworm_guide and
+     'article:modified_time" content="2026-12-11' in screwworm_guide,
+     'screwworm article cross-links the Mexico guide and exposes its refreshed date'),
 ])
 
 failed = [message for passed, message in checks if not passed]
