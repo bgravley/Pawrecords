@@ -1,6 +1,6 @@
 {
   "name": "YourPetPass Pet Travel Rules Change Ledger",
-  "last_reviewed": "2026-09-14",
+  "last_reviewed": "2026-12-15",
   "scope": "Owner-accompanied, non-commercial dog travel for current priority jurisdictions unless otherwise stated.",
   "source_policy": {
     "country_entry_rules": "Destination-government sources control country entry, import, quarantine, permit, treatment, vaccination, customs and border rules.",
@@ -9,6 +9,29 @@
     "excluded_sources": "Third-party blogs, mass directories, paid link schemes and relocation summaries are not controlling sources."
   },
   "entries": [
+    {
+      "review_date": "2026-12-15",
+      "affected_jurisdiction": "United States to European Union or United Kingdom",
+      "classification": "verified product eligibility clarification",
+      "rule_field": "Rabies vaccine product for pet travel",
+      "old_value": "A domestic U.S. rabies vaccination record alone does not establish destination eligibility.",
+      "proposed_new_value": "USDA APHIS identifies Nobivac NXT Rabies as not meeting EU or UK entry vaccination requirements; Nobivac 1 and Nobivac 3 meet the product requirement. Other identification, timing and certificate conditions still apply.",
+      "effective_date": "No new effective date stated by APHIS; domestic approval November 2, 2026.",
+      "official_sources": [
+        {
+          "name": "USDA APHIS U.S. to France",
+          "url": "https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-france",
+          "source_date": "reviewed 2026-12-15"
+        },
+        {
+          "name": "USDA APHIS U.S. to United Kingdom / Great Britain",
+          "url": "https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-united-kingdom-great-britain-england-scotland",
+          "source_date": "reviewed 2026-12-15"
+        }
+      ],
+      "confidence": "high",
+      "recommended_action": "Check the exact product name on the rabies record with the accredited veterinarian before scheduling certificate endorsement. If the product is missing or is NXT, ask the veterinarian to review destination eligibility and timing. Do not assume a repeat dose is needed."
+    },
     {
       "review_date": "2026-09-14",
       "affected_jurisdiction": "United States to Mexico",
@@ -109,5 +132,6 @@
       "confidence": "high",
       "recommended_action": "Keep manual planning and route-specific checks for RNATT, identity verification, permits, quarantine, routing and transit."
     }
-  ]
+  ],
+  "review_scope": "December 15 review covers the newly added vaccine-product entry. Earlier entries retain their individual review dates."
 }
