@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
 from pathlib import Path
 import re
+from datetime import date
+import json
+import xml.etree.ElementTree as ET
 
 migration = Path('supabase/migrations/20261018160000_pet_travel_knowledge_system.sql').read_text(encoding='utf-8').lower()
 index_migration = Path('supabase/migrations/20261018164500_index_pet_travel_knowledge_foreign_keys.sql').read_text(encoding='utf-8').lower()
@@ -17,6 +20,23 @@ japan_guide = Path('public/pet-travel-requirements/japan/index.html').read_text(
 mexico_guide = Path('public/pet-travel-requirements/mexico/index.html').read_text(encoding='utf-8')
 screwworm_guide = Path('public/us-mexico-screwworm-dog-travel.html').read_text(encoding='utf-8')
 sitemap = Path('public/sitemap.xml').read_text(encoding='utf-8')
+
+# Keep editorial modification dates consistent across visible metadata, schema and sitemap.
+modified_match = re.search(r'<meta property="article:modified_time" content="(\d{4}-\d{2}-\d{2})"', screwworm_guide)
+screwworm_modified = modified_match.group(1) if modified_match else None
+try:
+    date.fromisoformat(screwworm_modified or '')
+    article_schema = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', screwworm_guide).group(1))
+    sitemap_root = ET.fromstring(sitemap)
+    ns = {'s': 'http://www.sitemaps.org/schemas/sitemap/0.9'}
+    sitemap_dates = {url.findtext('s:loc', namespaces=ns): url.findtext('s:lastmod', namespaces=ns)
+                     for url in sitemap_root.findall('s:url', ns)}
+    screwworm_dates_match = (
+        article_schema.get('dateModified') == screwworm_modified
+        and sitemap_dates.get('https://www.yourpetpass.com/us-mexico-screwworm-dog-travel.html') == screwworm_modified
+    )
+except (ValueError, AttributeError, ET.ParseError):
+    screwworm_dates_match = False
 
 tables = (
     'travel_jurisdictions', 'travel_sources', 'travel_requirements',
@@ -138,8 +158,12 @@ checks.extend([
      'Brandon Gravley' not in screwworm_guide,
      'narrow screwworm checklist reflects current USDA timing and issuer details'),
     ('/pet-travel-requirements/mexico/' in screwworm_guide and
-     'article:modified_time" content="2026-12-11' in screwworm_guide,
-     'screwworm article cross-links the Mexico guide and exposes its refreshed date'),
+     screwworm_dates_match,
+     'screwworm article cross-links the Mexico guide and has matching modification dates'),
+    ('Choose the U.S. return pathway before leaving' in screwworm_guide and
+     'https://www.cdc.gov/importation/dogs/us-vaccinated-high-risk-countries.html' in screwworm_guide and
+     'https://www.cdc.gov/importation/dogs/foreign-vaccinated-high-risk-countries.html' in screwworm_guide,
+     'screwworm article links distinct CDC return pathways'),
 ])
 
 failed = [message for passed, message in checks if not passed]
