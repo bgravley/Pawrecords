@@ -17,6 +17,7 @@ travel = Path('src/Travel.jsx').read_text(encoding='utf-8')
 us_guide = Path('public/pet-travel-requirements/united-states/index.html').read_text(encoding='utf-8')
 gb_guide = Path('public/pet-travel-requirements/great-britain/index.html').read_text(encoding='utf-8')
 japan_guide = Path('public/pet-travel-requirements/japan/index.html').read_text(encoding='utf-8')
+australia_guide = Path('public/pet-travel-requirements/australia/index.html').read_text(encoding='utf-8')
 mexico_guide = Path('public/pet-travel-requirements/mexico/index.html').read_text(encoding='utf-8')
 screwworm_guide = Path('public/us-mexico-screwworm-dog-travel.html').read_text(encoding='utf-8')
 sitemap = Path('public/sitemap.xml').read_text(encoding='utf-8')
@@ -166,6 +167,16 @@ checks.extend([
      'screwworm article links distinct CDC return pathways'),
 ])
 
+checks.extend([
+    ('/pet-travel-requirements/australia/' in hub and
+     sitemap_dates.get('https://www.yourpetpass.com/pet-travel-requirements/australia/') == '2026-12-17',
+     'Australia guide is linked from the directory and dated in the sitemap'),
+    (all(term in australia_guide for term in ['180-day wait', '30-day stay', 'YourPetPass Travel Desk',
+     'https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-australia',
+     'https://www.agriculture.gov.au/biosecurity-trade/cats-dogs/how-to-import/step-by-step-guides/category-3-step-by-step-guide-for-dogs',
+     '/signup?from=pet-travel']) and 'Brandon Gravley' not in australia_guide,
+     'Australia guide has scoped official sources, organizational attribution and a product link'),
+])
 failed = [message for passed, message in checks if not passed]
 for passed, message in checks:
     print(('PASS' if passed else 'FAIL') + ': ' + message)
