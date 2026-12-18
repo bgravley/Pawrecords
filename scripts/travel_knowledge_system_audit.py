@@ -169,13 +169,18 @@ checks.extend([
 
 checks.extend([
     ('/pet-travel-requirements/australia/' in hub and
-     sitemap_dates.get('https://www.yourpetpass.com/pet-travel-requirements/australia/') == '2026-12-17',
+     sitemap_dates.get('https://www.yourpetpass.com/pet-travel-requirements/australia/') == '2026-12-18',
      'Australia guide is linked from the directory and dated in the sitemap'),
     (all(term in australia_guide for term in ['180-day wait', '30-day stay', 'YourPetPass Travel Desk',
      'https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-australia',
      'https://www.agriculture.gov.au/biosecurity-trade/cats-dogs/how-to-import/step-by-step-guides/category-3-step-by-step-guide-for-dogs',
      '/signup?from=pet-travel']) and 'Brandon Gravley' not in australia_guide,
      'Australia guide has scoped official sources, organizational attribution and a product link'),
+])
+checks.extend([
+    ('June 16, 2027' in australia_guide and '"dateModified":"2026-12-18"' in australia_guide and
+     'within 12 months of the original' in australia_guide,
+     'Australia guide distinguishes laboratory wait and repeat-test validity'),
 ])
 failed = [message for passed, message in checks if not passed]
 for passed, message in checks:
