@@ -124,7 +124,7 @@ checks.extend([
      'within 10 days of arrival' in gb_guide.lower() and 'tapeworm' in gb_guide.lower() and
      '120 hours' in gb_guide.lower(),
      'Great Britain guide covers certificate timing and the dog treatment window'),
-    ('official sources reviewed december 9, 2026' in gb_guide.lower() and
+    ('official sources reviewed december 19, 2026' in gb_guide.lower() and
      'YourPetPass Travel Desk' in gb_guide and 'Brandon Gravley' not in gb_guide,
      'Great Britain guide has dated official sources and organizational attribution'),
     ('/pet-travel-requirements/japan/' in hub and
