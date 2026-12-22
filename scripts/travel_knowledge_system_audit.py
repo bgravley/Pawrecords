@@ -139,7 +139,7 @@ checks.extend([
      'within 10 days before boarding' in japan_guide.lower() and
      'form ac' in japan_guide.lower() and 'aphis' in japan_guide.lower(),
      'Japan guide covers advance notice and current U.S. certificate steps'),
-    ('official sources reviewed december 10, 2026' in japan_guide.lower() and
+    ('official sources reviewed december 22, 2026' in japan_guide.lower() and
      'YourPetPass Travel Desk' in japan_guide and 'Brandon Gravley' not in japan_guide,
      'Japan guide has dated official sources and organizational attribution'),
     ('/pet-travel-requirements/mexico/' in hub and
